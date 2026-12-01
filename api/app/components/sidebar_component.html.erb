@@ -2,11 +2,7 @@
        class="w-56 flex-shrink-0 bg-emerald-950 text-white overflow-y-auto min-h-0">
   <nav class="p-3 space-y-1">
     <%= helpers.nav_link "Home",        root_path %>
-    <% pay_bill_url = ENV.fetch('PAY_BILL_LINK', 'https://www.paypal.com/ncp/payment/95N2K7CA3CPF4') %>
-    <a href="<%= pay_bill_url %>" target="_blank" rel="noopener"
-       class="block px-3 py-2 rounded text-emerald-200 hover:bg-emerald-800 text-sm">
-      Pay Bill
-    </a>
+    <%= helpers.nav_link "Pay Bill",    pay_bill_path %>
     <% yearbook_url = ENV.fetch('YEARBOOK_LINK', '/hosted_files/yearbook_curr.pdf') %>
     <a href="<%= yearbook_url %>" target="_blank" rel="noopener"
        class="block px-3 py-2 rounded text-emerald-200 hover:bg-emerald-800 text-sm">

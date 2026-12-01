@@ -1,0 +1,129 @@
+<h1 class="text-2xl font-bold text-emerald-900 mb-6">Pay Your Bill</h1>
+
+<div class="space-y-4">
+  <section class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-lg font-semibold text-emerald-900 mb-3">PayPal</h2>
+    <p class="text-sm text-gray-600 mb-4">
+      Use the button below to pay online through PayPal.
+    </p>
+    <% pay_bill_url = ENV.fetch('PAY_BILL_LINK', 'https://www.paypal.com/ncp/payment/95N2K7CA3CPF4') %>
+    <a href="<%= pay_bill_url %>" target="_blank" rel="noopener"
+       class="inline-block bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded text-sm font-medium">
+      Pay with PayPal
+    </a>
+  </section>
+
+  <section class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-lg font-semibold text-emerald-900 mb-3">Wise</h2>
+
+    <div class="space-y-3 text-sm text-gray-700">
+      <p>
+        <span class="font-medium text-gray-900">Paying Iron City in Canadian Dollars with Wise:</span>
+        a step-by-step guide for members paying from the United States.
+      </p>
+
+      <p>
+        US members can now pay club invoices through Wise as an alternative to PayPal, wire, and
+        payment by check. Wise sends Canadian dollars directly to the club by Interac e-Transfer
+        using only the club's email address &mdash; no account, routing or SWIFT numbers needed.
+      </p>
+
+      <p>
+        Wise is also cheaper. Paying by PayPal adds a surcharge of about 3.5% to cover PayPal's fees.
+        With Wise there is no surcharge &mdash; you pay only Wise's small fee, which is shown before
+        you confirm.
+      </p>
+
+      <div class="rounded border border-amber-300 bg-amber-50 px-4 py-3 text-amber-900">
+        <h3 class="font-semibold mb-2">Important</h3>
+        <ul class="list-disc list-inside space-y-1">
+          <li>
+            <span class="font-medium">Keep transfers under $10,000.</span>
+            Any transfers greater than $10,000 will be reported to the IRS, and could also flag the
+            Club for an audit.
+          </li>
+          <li>
+            <span class="font-medium">Pay from a U.S. personal account.</span>
+            Transfers should come from U.S. personal accounts, not U.S. business accounts.
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-gray-900 mt-5 mb-2">One-time setup</h3>
+        <ol class="list-decimal list-inside space-y-2">
+          <li>
+            Go to <%= link_to "wise.com", "https://wise.com", target: "_blank", rel: "noopener",
+                  class: "text-emerald-700 hover:underline" %>
+            or download the Wise app and open a free personal account.
+          </li>
+          <li>
+            Verify your identity (photo ID). This can take a day or two, so do it before your payment
+            is due.
+          </li>
+          <li>
+            Link your US bank account. Paying by bank transfer (ACH) is the cheapest option; debit and
+            credit cards cost more.
+          </li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-gray-900 mt-5 mb-2">Making a payment</h3>
+        <ol class="list-decimal list-inside space-y-2">
+          <li>
+            Select <span class="font-medium">Send</span>. Enter the invoice amount in the
+            &ldquo;Recipient gets&rdquo; box in CAD so the club receives the full amount. Wise shows
+            the fee and the US dollar total you will pay.
+          </li>
+          <li>
+            Add the club as a recipient: name <span class="font-medium">Iron City Fishing Club</span>,
+            choose the <span class="font-medium">Interac</span> tab, and enter the club's email:
+            <a href="mailto:manager@icfc.net" class="text-emerald-700 hover:underline">manager@icfc.net</a>.
+            Wise saves the recipient for next time.
+          </li>
+          <li>
+            In the reference, enter your name and what the payment is for (e.g.,
+            &ldquo;John Smith &ndash; 2027 dues&rdquo;).
+          </li>
+          <li>
+            Choose to pay by bank transfer from your linked account, review, and confirm.
+          </li>
+          <li>
+            Email the Manager, James Ball, at
+            <a href="mailto:manager@icfc.net" class="text-emerald-700 hover:underline">manager@icfc.net</a>
+            with your name, the amount and what it covers, so the club can match your payment.
+            (The Wise reference does not always appear on the club's bank records.)
+          </li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-gray-900 mt-5 mb-2">What to expect</h3>
+        <ul class="list-disc list-inside space-y-1">
+          <li>
+            Wise usually delivers within 1&ndash;2 business days after it receives your funds and
+            emails you when the payment has been sent.
+          </li>
+          <li>
+            The club receives an Interac notice and accepts the payment. If it is not accepted within
+            3 days, Wise refunds you; contact the club if that happens.
+          </li>
+          <li>Up to 25,000 CAD can be sent per transfer by Interac.</li>
+          <li>PayPal remains available for members who prefer it.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-gray-900 mt-5 mb-2">Questions</h3>
+        <p>
+          Contact James Ball at
+          <a href="mailto:manager@icfc.net" class="text-emerald-700 hover:underline">manager@icfc.net</a>.
+          Wise's own help center is at
+          <%= link_to "wise.com/help", "https://wise.com/help", target: "_blank", rel: "noopener",
+                class: "text-emerald-700 hover:underline" %>.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>

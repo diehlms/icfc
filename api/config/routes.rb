@@ -54,6 +54,8 @@ Rails.application.routes.draw do
 
   get 'search',         to: 'search#index',   as: :search
 
+  get 'pay-bill', to: 'pay_bill#show', as: :pay_bill
+
   get 'camp-info',                   to: 'camp_info#index',             as: :camp_info
   get 'camp-info/history',           to: 'camp_info#history',           as: :camp_info_history
   get 'camp-info/customs',           to: 'camp_info#customs',           as: :camp_info_customs
