@@ -5,7 +5,15 @@
     <h1 class="text-2xl font-bold text-emerald-900 mb-2 text-center">Create Account</h1>
     <p class="text-sm text-gray-500 text-center mb-6">Iron City Fishing Club</p>
 
-    <%= form_with model: @user, url: signup_path, data: { controller: "form-validity" }, class: "space-y-4" do |f| %>
+    <% unless @registrations_enabled %>
+      <div class="bg-amber-50 border border-amber-200 rounded p-3 text-sm text-amber-800 mb-4">
+        Sign ups are currently disabled. If you are an ICFC member please reach out to the president or leadership for access.
+      </div>
+    <% end %>
+
+    <%= form_with model: @user, url: signup_path,
+          data: (@registrations_enabled ? { controller: "form-validity" } : {}),
+          class: "space-y-4" do |f| %>
       <% if @user.errors.any? %>
         <div class="bg-red-50 border border-red-200 rounded p-3 text-sm text-red-700">
           <ul class="list-disc list-inside space-y-1">
@@ -62,7 +70,7 @@
         <%= f.label :password_confirmation, "Confirm Password", class: "form-label" %>
         <%= f.password_field :password_confirmation, required: true, class: "form-control" %>
       </div>
-      <%= f.submit "Create Account", data: { form_validity_target: "submit" }, class: "btn-primary w-full" %>
+      <%= f.submit "Create Account", disabled: !@registrations_enabled, data: { form_validity_target: "submit" }, class: "btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed" %>
     <% end %>
 
     <p class="mt-4 text-center text-sm text-gray-600">

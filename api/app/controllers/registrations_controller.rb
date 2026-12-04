@@ -4,12 +4,22 @@
 class RegistrationsController < ApplicationController
   extend T::Sig
 
+  REGISTRATIONS_ENABLED = false
+  DISABLED_MESSAGE = 'Sign ups are currently disabled. If you are an ICFC member ' \
+                     'please reach out to the president or leadership for access.'
+
   def new
     redirect_to root_path if logged_in?
     @user = User.new
+    @registrations_enabled = REGISTRATIONS_ENABLED
   end
 
   def create
+    unless REGISTRATIONS_ENABLED
+      redirect_to signup_path, alert: DISABLED_MESSAGE
+      return
+    end
+
     @user = User.new(user_params)
     if @user.save
       UserMailer.registration_confirmation(@user).deliver_later
